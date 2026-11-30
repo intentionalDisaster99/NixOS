@@ -453,8 +453,8 @@
     },
     "desktopWidgets": {
         "enabled": true,
-        "gridSnap": true,
-        "gridSnapScale": true,
+        "gridSnap": false,
+        "gridSnapScale": false,
         "monitorWidgets": [
             {
                 "name": "eDP-1",
@@ -464,6 +464,14 @@
             {
                 "name": "DP-1",
                 "widgets": [
+                    {
+                        "id": "Weather",
+                        "roundedCorners": true,
+                        "scale": 1,
+                        "showBackground": true,
+                        "x": 1024,
+                        "y": 44
+                    }
                 ]
             },
             {
@@ -481,14 +489,6 @@
                         "width": 320,
                         "x": 22,
                         "y": 748
-                    },
-                    {
-                        "id": "Weather",
-                        "roundedCorners": true,
-                        "scale": 1,
-                        "showBackground": true,
-                        "x": 1026,
-                        "y": 52
                     }
                 ]
             }

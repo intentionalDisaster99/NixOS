@@ -1,7 +1,7 @@
 {
   "widgetWidth": 300,
   "scrollSpeed": 39,
-  "fontSize": 10,
+  "fontSize": 8,
   "scrollMode": "always",
   "hideWhenEmpty": true,
   "adaptScrollSpeed": true,
