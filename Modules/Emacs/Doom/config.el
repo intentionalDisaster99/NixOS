@@ -66,19 +66,26 @@
 
 (after! org
   (setq org-directory "~/Brain")
-  (setq org-agenda-files
-        (seq-remove (lambda (file)
-                      (string-match-p "\\.stversions\\|sync-conflict" file))
-                    (directory-files-recursively org-directory "\\.org$"))))
 
-(after! org
-  (setq org-directory "~/Brain")
+  (defun my/org-all-clean-files ()
+    (seq-remove (lambda (file)
+                  (string-match-p "\\.stversions\\|sync-conflict" file))
+                (directory-files-recursively org-directory "\\.org$")))
+
   (setq org-agenda-files
         (seq-remove (lambda (file)
-                      (string-match-p
-                       "\\.stversions\\|sync-conflict\\|/\\(shoppingList\\|wishList\\)\\.org$"
-                       file))
-                    (directory-files-recursively org-directory "\\.org$"))))
+                      (string-match-p "/\\(shoppingList\\|wishList\\)\\.org$" file))
+                    (my/org-all-clean-files)))
+
+  (setq org-refile-targets
+        `((org-agenda-files :maxlevel . 3)
+          (,(seq-filter (lambda (file)
+                          (string-match-p "/\\(shoppingList\\|wishList\\)\\.org$" file))
+                        (my/org-all-clean-files))
+           :maxlevel . 2)))
+
+  (setq org-refile-use-outline-path 'file
+        org-outline-path-complete-in-steps nil))
 
 (after! org-agenda
   (setq org-agenda-custom-commands

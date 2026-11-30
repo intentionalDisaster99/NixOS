@@ -144,23 +144,30 @@ My main org mode directory is in my Obsidian brain folder, which I put in my hom
 #+begin_src emacs-lisp
 (after! org
   (setq org-directory "~/Brain")
+
+  (defun my/org-all-clean-files ()
+    (seq-remove (lambda (file)
+                  (string-match-p "\\.stversions\\|sync-conflict" file))
+                (directory-files-recursively org-directory "\\.org$")))
+
   (setq org-agenda-files
         (seq-remove (lambda (file)
-                      (string-match-p "\\.stversions\\|sync-conflict" file))
-                    (directory-files-recursively org-directory "\\.org$"))))
+                      (string-match-p "/\\(shoppingList\\|wishList\\)\\.org$" file))
+                    (my/org-all-clean-files)))
+
+  (setq org-refile-targets
+        `((org-agenda-files :maxlevel . 3)
+          (,(seq-filter (lambda (file)
+                          (string-match-p "/\\(shoppingList\\|wishList\\)\\.org$" file))
+                        (my/org-all-clean-files))
+           :maxlevel . 2)))
+
+  (setq org-refile-use-outline-path 'file
+        org-outline-path-complete-in-steps nil))
 #+end_src
-I also have a =wishlist= and =shoppingList= that I ignore in my normal todo, which I do here:
-#+begin_src emacs-lisp
-(after! org
-  (setq org-directory "~/Brain")
-  (setq org-agenda-files
-        (seq-remove (lambda (file)
-                      (string-match-p
-                       "\\.stversions\\|sync-conflict\\|/\\(shoppingList\\|wishList\\)\\.org$"
-                       file))
-                    (directory-files-recursively org-directory "\\.org$"))))
-#+end_src
-And then I need to be able to see them so I have SPC o a s for the =shoppingList= and SPC o a w for =wishList=.
+
+And then I need to be able to see them so I have =SPC o a s= for the =shoppingList= and =SPC o a w= for =wishList=.
+
 #+begin_src emacs-lisp
 (after! org-agenda
   (setq org-agenda-custom-commands
@@ -179,7 +186,6 @@ And then I need to be able to see them so I have SPC o a s for the =shoppingList
             (org-agenda-overriding-header "Wish List")
             (org-super-agenda-groups nil))))))
 #+end_src
-
 *** Class Notes
 I like to take notes in org mode (sometimes) so I have a template here that will automatically build a template of notes
 #+begin_src emacs-lisp
