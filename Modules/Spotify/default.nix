@@ -5,7 +5,7 @@
 
   home-manager.users.${username} = {
     home.packages = with pkgs; [
-      spotifast
+      # spotifast
       spotify
     ];
 
