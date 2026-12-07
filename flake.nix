@@ -31,8 +31,8 @@
     };
 
     # Eventually this will be removed, but for now we need it because I haven't updated my flake
-    inputs.spotifast.url = "github:crmne/spotifast";
-    inputs.spotifast.inputs.nixpkgs.follows = "nixpkgs";
+    spotifast.url = "github:crmne/spotifast";
+    spotifast.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
