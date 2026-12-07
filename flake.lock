@@ -656,7 +656,50 @@
         "nixpkgs-latest": "nixpkgs-latest",
         "noctalia": "noctalia",
         "nordvpn-nix": "nordvpn-nix",
-        "nur": "nur"
+        "nur": "nur",
+        "spotifast": "spotifast"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "spotifast",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795860178,
+        "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "spotifast": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1796557333,
+        "narHash": "sha256-y8kVBU8kUhTn4d/SsrD37fZrUG7rGFkM8z6j7u1YjMI=",
+        "owner": "crmne",
+        "repo": "spotifast",
+        "rev": "6f44a06866ceb9bb10633635e192d2b20984b6f9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "crmne",
+        "repo": "spotifast",
+        "type": "github"
       }
     },
     "systems": {

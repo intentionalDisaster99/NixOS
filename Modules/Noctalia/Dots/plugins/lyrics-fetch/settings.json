@@ -3,7 +3,7 @@
   "scrollSpeed": 39,
   "fontSize": 8,
   "scrollMode": "always",
-  "hideWhenEmpty": true,
+  "hideWhenEmpty": false,
   "adaptScrollSpeed": true,
   "verticalRotationDirection": "auto",
   "hideWhenPaused": true,
