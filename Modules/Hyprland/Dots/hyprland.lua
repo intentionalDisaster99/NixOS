@@ -277,7 +277,9 @@ windowrule = {
 -- hl.bind("${mainMod} + K", hl.dsp.exec_cmd("pgrep qalculate-gtk && hyprctl dispatch togglespecialworkspace calculator || uwsm app -- qalculate-gtk &"))
 -- Special Workspace Rules
 hl.workspace_rule({ workspace = "special:discord", on_created_empty = "uwsm app -- discord" })
+-- hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "uwsm app -- spotify" })
 hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "uwsm app -- spotify" })
+hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "uwsm app -- spotifast" })
 hl.workspace_rule({
 	workspace = "special:messages",
 	on_created_empty = "uwsm app -- brave --new-window https://messages.google.com/web/u/1/conversations",
