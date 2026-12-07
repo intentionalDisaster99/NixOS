@@ -62,7 +62,8 @@
         "monitors": [
             "DP-1",
             "DP-2",
-            "DP-3"
+            "DP-3",
+            "eDP-1"
         ],
         "mouseWheelAction": "none",
         "mouseWheelWrap": true,
@@ -1144,7 +1145,7 @@
         "firstDayOfWeek": -1,
         "hideWeatherCityName": false,
         "hideWeatherTimezone": false,
-        "name": "Madison",
+        "name": "Huntsville",
         "showCalendarEvents": true,
         "showCalendarWeather": true,
         "showWeekNumberInCalendar": false,
