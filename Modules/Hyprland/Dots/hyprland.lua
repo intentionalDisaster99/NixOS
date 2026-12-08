@@ -277,9 +277,8 @@ windowrule = {
 -- hl.bind("${mainMod} + K", hl.dsp.exec_cmd("pgrep qalculate-gtk && hyprctl dispatch togglespecialworkspace calculator || uwsm app -- qalculate-gtk &"))
 -- Special Workspace Rules
 hl.workspace_rule({ workspace = "special:discord", on_created_empty = "uwsm app -- discord" })
--- hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "uwsm app -- spotify" })
 hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "uwsm app -- spotify" })
-hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "uwsm app -- spotifast" })
+-- hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "uwsm app -- spotifast" })
 hl.workspace_rule({
 	workspace = "special:messages",
 	on_created_empty = "uwsm app -- brave --new-window https://messages.google.com/web/u/1/conversations",
@@ -287,6 +286,10 @@ hl.workspace_rule({
 hl.workspace_rule({
 	workspace = "special:groupme",
 	on_created_empty = "uwsm app -- brave --new-window https://web.groupme.com",
+})
+hl.workspace_rule({
+	workspace = "special:calendar",
+	on_created_empty = "uwsm app -- brave --new-window https://calendar.google.com/calendar/u/2/r?pli=1",
 })
 hl.workspace_rule({
 	workspace = "special:ptable",
@@ -339,6 +342,7 @@ hl.define_submap("open", "reset", function()
 	hl.bind("D", hl.dsp.workspace.toggle_special("discord"))
 	hl.bind("S", hl.dsp.workspace.toggle_special("spotify"))
 	hl.bind("P", hl.dsp.workspace.toggle_special("ptable"))
+	hl.bind("C", hl.dsp.workspace.toggle_special("calendar"))
 
 -- Also including the extra super press in case you don't lift fast enoguh
 	hl.bind(mainMod .. " + J", hl.dsp.workspace.toggle_special("magic"))
@@ -356,6 +360,7 @@ hl.define_submap("open", "reset", function()
 	hl.bind(mainMod .. " + D", hl.dsp.workspace.toggle_special("discord"))
 	hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("spotify"))
 	hl.bind(mainMod .. " + P", hl.dsp.workspace.toggle_special("ptable"))
+	hl.bind(mainMod .. " + C", hl.dsp.workspace.toggle_special("calendar"))
 end)
 
 --------------------------------------------------------------------------------
